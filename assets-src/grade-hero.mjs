@@ -4,7 +4,8 @@
  *   npm run grade-hero                       # uses assets-src/hero-original.jpg
  *   npm run grade-hero -- path/to/new.jpg    # grade a different source image
  *
- * Writes public/hero-johannesburg.jpg and public/og-image.jpg (1200×630).
+ * Writes public/hero-johannesburg.jpg, WebP versions of it (full size and 1000px wide)
+ * and public/og-image.jpg (1200×630).
  * Tweak CROP, GLOW, WARMTH and SATURATION below to taste.
  */
 import { writeFile } from "node:fs/promises";
@@ -65,9 +66,15 @@ const graded = await sharp(src)
   .toBuffer();
 
 await writeFile("public/hero-johannesburg.jpg", graded);
+
+// WebP versions for browsers that support it (all current ones): full width, and a
+// smaller one for phones. styles.css (.bg-hero) and index.html (preload) reference these.
+await sharp(graded).webp({ quality: 74, effort: 6 }).toFile("public/hero-johannesburg.webp");
+await sharp(graded).resize(1000).webp({ quality: 72, effort: 6 }).toFile("public/hero-johannesburg-1000.webp");
+
 await sharp(graded)
   .resize(1200, 630, { fit: "cover", position: "top" })
   .jpeg({ quality: 82, mozjpeg: true })
   .toFile("public/og-image.jpg");
 
-console.log("Wrote public/hero-johannesburg.jpg and public/og-image.jpg");
+console.log("Wrote public/hero-johannesburg.{jpg,webp}, public/hero-johannesburg-1000.webp and public/og-image.jpg");

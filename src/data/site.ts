@@ -92,7 +92,7 @@ export const SITE = {
   /** Images live in /public. */
   images: {
     logo: "/logo.jpeg",
-    hero: "/hero-johannesburg.jpg",
+    /** The hero photo itself is set in styles.css (.bg-hero) so browsers can pick WebP or JPG. */
     /** CSS background-position for the hero photo — which part of the image stays in frame */
     heroFocus: "66% 30%",
     /** Social share image (og:image), 1200×630 */

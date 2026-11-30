@@ -44,8 +44,8 @@ export default function Home() {
       {/* Hero */}
       <section
         aria-labelledby="hero-heading"
-        className="relative isolate overflow-hidden bg-ink bg-cover text-ivory"
-        style={{ backgroundImage: `var(--hero-overlay), url(${SITE.images.hero})`, backgroundPosition: SITE.images.heroFocus }}
+        className="bg-hero relative isolate overflow-hidden text-ivory"
+        style={{ "--overlay": "var(--hero-overlay)", backgroundPosition: SITE.images.heroFocus } as CSSProperties}
       >
         <div className="container-site flex min-h-[calc(100svh-7rem)] flex-col justify-between pt-24 pb-10 lg:min-h-[760px]">
           <div className="max-w-3xl">

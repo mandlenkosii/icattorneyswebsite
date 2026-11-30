@@ -15,11 +15,14 @@ type Props = {
 export default function PageHeader({ eyebrow, title, intro, crumb }: Props) {
   return (
     <section
-      className="relative isolate overflow-hidden bg-ink bg-cover text-ivory"
-      style={{
-        backgroundImage: `linear-gradient(to right, oklch(0.22 0.004 90 / 0.97) 0%, oklch(0.22 0.004 90 / 0.88) 55%, oklch(0.22 0.004 90 / 0.7) 100%), url(${SITE.images.hero})`,
-        backgroundPosition: SITE.images.heroFocus,
-      }}
+      className="bg-hero relative isolate overflow-hidden text-ivory"
+      style={
+        {
+          "--overlay":
+            "linear-gradient(to right, oklch(0.22 0.004 90 / 0.97) 0%, oklch(0.22 0.004 90 / 0.88) 55%, oklch(0.22 0.004 90 / 0.7) 100%)",
+          backgroundPosition: SITE.images.heroFocus,
+        } as CSSProperties
+      }
     >
       <div className="container-site pt-14 pb-20 sm:pt-16 sm:pb-24">
         {crumb && (

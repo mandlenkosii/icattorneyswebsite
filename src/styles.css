@@ -152,6 +152,35 @@
     opacity: 0.6;
   }
 
+  /*
+   * Johannesburg skyline background (home hero, page headers).
+   * Pass a gradient overlay through the --overlay custom property.
+   * WebP where supported, a smaller file on phones, JPG as the fallback.
+   * Regenerate the images with `npm run grade-hero`.
+   */
+  .bg-hero {
+    background-color: var(--color-ink);
+    background-size: cover;
+    background-image: var(--overlay), url("/hero-johannesburg.jpg");
+  }
+  @supports (background-image: image-set(url("/x.webp") type("image/webp"))) {
+    .bg-hero {
+      background-image:
+        var(--overlay),
+        image-set(url("/hero-johannesburg.webp") type("image/webp"), url("/hero-johannesburg.jpg") type("image/jpeg"));
+    }
+    @media (max-width: 767px) {
+      .bg-hero {
+        background-image:
+          var(--overlay),
+          image-set(
+            url("/hero-johannesburg-1000.webp") type("image/webp"),
+            url("/hero-johannesburg.jpg") type("image/jpeg")
+          );
+      }
+    }
+  }
+
   /* Scroll reveal (see components/Reveal.tsx) */
   .reveal {
     opacity: 0;
