@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Seo from "../components/Seo";
 import PageHeader from "../components/PageHeader";
+import EmailLink from "../components/EmailLink";
 import { SITE, addressLine } from "../data/site";
 
 /**
@@ -44,10 +45,7 @@ export default function Privacy() {
             {SITE.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a firm of attorneys at {addressLine(true)}. We are
             the responsible party for personal information you share with us. Our information officer is{" "}
             {SITE.director.name}, who can be contacted at{" "}
-            <a className="text-ink underline" href={`mailto:${SITE.email}`}>
-              {SITE.email}
-            </a>
-            .
+            <EmailLink className="text-ink underline" draft={{ subject: "Personal information request" }} />.
           </p>
         </Section>
 
@@ -88,10 +86,7 @@ export default function Privacy() {
             Under POPIA you may ask whether we hold personal information about you, request access to it, and ask
             us to correct or delete it. You may also object to its processing in certain circumstances. To do so,
             email{" "}
-            <a className="text-ink underline" href={`mailto:${SITE.email}`}>
-              {SITE.email}
-            </a>
-            .
+            <EmailLink className="text-ink underline" draft={{ subject: "Personal information request" }} />.
           </p>
           <p>
             If you are not satisfied with how we have handled your information, you may lodge a complaint with

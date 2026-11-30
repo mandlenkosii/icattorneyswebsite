@@ -140,6 +140,31 @@ export const directionsUrl = DIRECTIONS[0].url;
 /** Click-to-call link — the same number as WhatsApp */
 export const telUrl = `tel:${SITE.phone.e164}`;
 
+export type EmailDraft = { subject?: string; body?: string };
+
+const DEFAULT_SUBJECT = "Enquiry from your website";
+
+/** mailto: link that opens the visitor's email app with the firm's address and a subject filled in */
+export const mailtoUrl = ({ subject = DEFAULT_SUBJECT, body }: EmailDraft = {}) => {
+  const params = new URLSearchParams({ subject, ...(body ? { body } : {}) });
+  // mailto expects %20 for spaces, not "+"
+  return `mailto:${SITE.email}?${params.toString().replace(/\+/g, "%20")}`;
+};
+
+/**
+ * Web-mail alternatives for visitors with no email app set up (mailto then does nothing).
+ * Each opens a new message to the firm, already addressed, in the browser.
+ */
+export const webmailLinks = ({ subject = DEFAULT_SUBJECT, body = "" }: EmailDraft = {}) => {
+  const to = encodeURIComponent(SITE.email);
+  const su = encodeURIComponent(subject);
+  const b = encodeURIComponent(body);
+  return [
+    { label: "Gmail", url: `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${b}` },
+    { label: "Outlook", url: `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${su}&body=${b}` },
+  ];
+};
+
 export const whatsappUrl = (text?: string) =>
   `https://wa.me/${SITE.phone.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 

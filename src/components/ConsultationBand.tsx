@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { SITE, telUrl, whatsappUrl } from "../data/site";
+import EmailLink from "./EmailLink";
 import Reveal from "./Reveal";
 
 type Props = {
@@ -45,9 +46,9 @@ export default function ConsultationBand({
               <MessageCircle aria-hidden className="size-3.5 text-gold" /> WhatsApp
               <span className="sr-only"> {SITE.phone.display} (opens in a new tab)</span>
             </a>
-            <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 hover:text-ivory">
+            <EmailLink className="inline-flex items-center gap-2 hover:text-ivory">
               <Mail aria-hidden className="size-3.5 text-gold" /> {SITE.email}
-            </a>
+            </EmailLink>
           </div>
         </div>
       </Reveal>
