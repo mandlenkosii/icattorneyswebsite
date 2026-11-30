@@ -137,6 +137,9 @@ export const DIRECTIONS = [
 /** Default "get directions" link — Google Maps works on every device */
 export const directionsUrl = DIRECTIONS[0].url;
 
+/** Click-to-call link — the same number as WhatsApp */
+export const telUrl = `tel:${SITE.phone.e164}`;
+
 export const whatsappUrl = (text?: string) =>
   `https://wa.me/${SITE.phone.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
