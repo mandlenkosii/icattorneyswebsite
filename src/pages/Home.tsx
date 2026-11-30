@@ -6,7 +6,7 @@ import Logo from "../components/Logo";
 import Reveal from "../components/Reveal";
 import PracticeCard from "../components/PracticeCard";
 import ConsultationBand from "../components/ConsultationBand";
-import { SITE, formatHours, whatsappUrl } from "../data/site";
+import { SITE, directionsUrl, formatHours, whatsappUrl } from "../data/site";
 import { FEATURED_PRACTICES } from "../data/practices";
 import { APPROACH, PHILOSOPHY } from "../data/content";
 
@@ -87,8 +87,16 @@ export default function Home() {
                 <MapPin aria-hidden className="size-4 text-gold" />
                 <div>
                   <dt className="text-[10px] tracking-[0.18em] text-ivory/45 uppercase">Office</dt>
-                  <dd className="text-ivory/85">
-                    {SITE.address.street}, {SITE.address.suburb}
+                  <dd>
+                    <a
+                      href={directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ivory/85 underline decoration-gold/50 underline-offset-4 hover:text-ivory hover:decoration-gold"
+                    >
+                      {SITE.address.street}, {SITE.address.suburb}
+                      <span className="sr-only"> — get directions (opens Google Maps in a new tab)</span>
+                    </a>
                   </dd>
                 </div>
               </div>
