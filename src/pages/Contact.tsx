@@ -13,10 +13,14 @@ import {
   directionsUrl,
   formatHours,
   mapsEmbedUrl,
+  mailtoUrl,
   mapsUrl,
   telUrl,
+  webmailLinks,
   whatsappUrl,
+  type EmailDraft,
 } from "../data/site";
+import EmailLink from "../components/EmailLink";
 import { FAQS } from "../data/content";
 import { PRACTICES, findPractice } from "../data/practices";
 
@@ -64,6 +68,8 @@ export default function Contact() {
     message: "",
   });
   const [opened, setOpened] = useState<Channel | null>(null);
+  /** The last email the form prepared, so it can be re-opened in Gmail or Outlook */
+  const [emailDraft, setEmailDraft] = useState<EmailDraft | null>(null);
 
   // Follow ?practice= changes while already on this page (e.g. footer links)
   const [lastPreselected, setLastPreselected] = useState(preselected);
@@ -91,8 +97,9 @@ export default function Contact() {
       window.open(whatsappUrl(body), "_blank", "noopener,noreferrer");
     } else {
       const practice = findPractice(values.practice)?.title ?? "General enquiry";
-      const subject = `Website enquiry: ${practice} — ${values.name.trim()}`;
-      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const draft = { subject: `Website enquiry: ${practice} — ${values.name.trim()}`, body };
+      setEmailDraft(draft);
+      window.location.href = mailtoUrl(draft);
     }
     setOpened(channel);
   }
@@ -215,21 +222,46 @@ export default function Contact() {
               </p>
 
               <div role="status" aria-live="polite">
-                {opened && (
+                {opened === "whatsapp" && (
                   <p className="rounded-xs border border-gold/60 bg-ivory p-4 text-[13px]">
-                    {opened === "whatsapp"
-                      ? "WhatsApp should now be open in a new tab with your message ready. Your enquiry has not been sent yet — please press send in WhatsApp."
-                      : "Your email app should now be open with your message ready. Your enquiry has not been sent yet — please press send in your email app."}{" "}
-                    If nothing opened, contact us directly at{" "}
-                    <a className="underline" href={`mailto:${SITE.email}`}>
-                      {SITE.email}
-                    </a>{" "}
-                    or call{" "}
+                    WhatsApp should now be open in a new tab with your message ready. Your enquiry has not been sent
+                    yet — please press send in WhatsApp. If nothing opened, email us at{" "}
+                    <EmailLink className="underline" /> or call{" "}
                     <a className="underline" href={telUrl}>
                       {SITE.phone.display}
                     </a>
                     .
                   </p>
+                )}
+                {opened === "email" && emailDraft && (
+                  <div className="rounded-xs border border-gold/60 bg-ivory p-4 text-[13px]">
+                    <p>
+                      Your email app should now be open with your message ready. Your enquiry has not been sent yet —
+                      please press send in your email app.
+                    </p>
+                    <p className="mt-3 font-semibold text-ink">Email app didn&rsquo;t open? Send the same message with:</p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {webmailLinks(emailDraft).map((w) => (
+                        <a
+                          key={w.label}
+                          href={w.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-outline px-4 py-2"
+                        >
+                          {w.label}
+                          <span className="sr-only"> (opens in a new tab with your message written)</span>
+                        </a>
+                      ))}
+                    </div>
+                    <p className="mt-3">
+                      Or call{" "}
+                      <a className="underline" href={telUrl}>
+                        {SITE.phone.display}
+                      </a>
+                      .
+                    </p>
+                  </div>
                 )}
               </div>
             </form>
@@ -293,9 +325,7 @@ export default function Contact() {
                 </li>
                 <li className="flex items-center gap-2">
                   <Mail aria-hidden className="size-3.5 text-gold-deep" />
-                  <a href={`mailto:${SITE.email}`} className="text-ink hover:underline">
-                    {SITE.email}
-                  </a>
+                  <EmailLink className="text-ink hover:underline" />
                 </li>
                 <li className="flex items-center gap-2">
                   <MessageCircle aria-hidden className="size-3.5 text-gold-deep" />
