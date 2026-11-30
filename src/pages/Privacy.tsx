@@ -59,7 +59,7 @@ export default function Privacy() {
           </p>
           <p>
             The website does not use analytics or advertising cookies. Fonts are loaded from Google Fonts, and the
-            map on our contact page is only loaded from Google if you choose to show it; those services may receive
+            map on our contact page is loaded from Google Maps when you scroll to it; those services may receive
             technical information such as your IP address.
           </p>
         </Section>
