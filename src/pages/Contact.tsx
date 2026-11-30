@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { useId, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { LucideIcon } from "lucide-react";
 import { Clock, Info, Mail, MapPin, MessageCircle, Navigation, Phone, Plus } from "lucide-react";
@@ -27,6 +27,18 @@ type FormValues = {
   contact: string;
   practice: string;
   message: string;
+};
+
+const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim());
+/** 9–15 digits, allowing spaces, brackets, dashes and a leading + (e.g. 078 123 4567, +27 78 123 4567) */
+const isPhone = (s: string) => /^\+?[\d\s()-]+$/.test(s.trim()) && /^\d{9,15}$/.test(s.replace(/\D/g, ""));
+
+/** Returns an error message, or "" when the value is fine. Empty required fields are handled by the browser. */
+const VALIDATE: Partial<Record<keyof FormValues, (value: string) => string>> = {
+  name: (v) => (v.trim() ? "" : "Please enter your name."),
+  contact: (v) =>
+    isEmail(v) || isPhone(v) ? "" : "Please enter an email address or a phone number we can reach you on.",
+  message: (v) => (v.trim().length >= 10 ? "" : "Please tell us a little more about your matter."),
 };
 
 function buildMessage(v: FormValues) {
@@ -61,8 +73,12 @@ export default function Contact() {
   }
   const ids = useId();
 
-  const update = (field: keyof FormValues) => (e: { target: { value: string } }) =>
-    setValues((v) => ({ ...v, [field]: e.target.value }));
+  const update =
+    (field: keyof FormValues) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+      // The browser shows this message (and blocks sending) until the field is valid
+      e.target.setCustomValidity(VALIDATE[field]?.(e.target.value) ?? "");
+      setValues((v) => ({ ...v, [field]: e.target.value }));
+    };
 
   // Nothing is sent to a server: the enquiry is handed to WhatsApp or the visitor's email app.
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -133,6 +149,7 @@ export default function Contact() {
                     className="field"
                     required
                     autoComplete="email"
+                    placeholder="you@example.com or 078 123 4567"
                     value={values.contact}
                     onChange={update("contact")}
                   />
