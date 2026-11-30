@@ -1,8 +1,9 @@
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { LucideIcon } from "lucide-react";
-import { AtSign, Clock, Info, Mail, MapPin, MessageCircle, Navigation, Plus } from "lucide-react";
+import { Clock, Info, Mail, MapPin, MessageCircle, Navigation, Plus } from "lucide-react";
 import Seo from "../components/Seo";
+import SocialIcon from "../components/SocialIcon";
 import PageHeader from "../components/PageHeader";
 import Reveal from "../components/Reveal";
 import {
@@ -274,19 +275,17 @@ export default function Contact() {
                   </a>
                   <span className="text-[12px]">(WhatsApp)</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <AtSign aria-hidden className="size-3.5 text-gold-deep" />
-                  <span>
-                    X (Twitter):{" "}
-                    {SITE.social.xUrl ? (
-                      <a href={SITE.social.xUrl} target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">
-                        {SITE.social.xHandle}
+                {SITE.social
+                  .filter((s) => s.url)
+                  .map((s) => (
+                    <li key={s.network} className="flex items-center gap-2">
+                      <SocialIcon network={s.network} className="size-3.5 text-gold-deep" />
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-ink hover:underline">
+                        {s.label}
+                        <span className="sr-only"> (opens in a new tab)</span>
                       </a>
-                    ) : (
-                      <span className="text-ink">{SITE.social.xHandle}</span>
-                    )}
-                  </span>
-                </li>
+                    </li>
+                  ))}
               </ul>
             </ContactBlock>
           </div>

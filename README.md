@@ -22,7 +22,7 @@ npm run preview  # serve the production build locally
 
 | What | Where |
 | --- | --- |
-| Firm name, slogan, address, phone, email, WhatsApp, X handle, opening hours, director details | `src/data/site.ts` |
+| Firm name, slogan, address, phone, email, WhatsApp, Instagram / Facebook links, opening hours, director details | `src/data/site.ts` |
 | Practice areas (title, icon, description, detail, home-page `featured` flag) | `src/data/practices.ts` |
 | Colours, fonts, radii, shadows | `@theme` block in `src/styles.css` |
 | Page copy | `src/pages/*.tsx` |

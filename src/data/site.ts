@@ -18,6 +18,13 @@ export type OpeningHours = {
   closes?: string;
 };
 
+export type SocialProfile = {
+  network: "instagram" | "facebook";
+  label: string;
+  /** Full profile link, e.g. "https://www.instagram.com/..." — leave empty to hide */
+  url: string;
+};
+
 export const SITE = {
   name: "Irvin Chauke Inc",
   /** Header wordmark is rendered as `{wordmark} <gold italic>{wordmarkSuffix}</>` */
@@ -47,11 +54,14 @@ export const SITE = {
     whatsapp: "27789622026",
   },
   email: "ivirn@icattorneys.co.za",
-  social: {
-    /** Displayed as given by the firm. Add a `url` here once the profile link is confirmed. */
-    xHandle: "Irvin@icattorneys",
-    xUrl: "" as string,
-  },
+  /**
+   * Social profiles. Paste each full profile URL into `url`; a profile only
+   * appears on the site (contact page and footer) once its url is filled in.
+   */
+  social: [
+    { network: "instagram", label: "Instagram", url: "" },
+    { network: "facebook", label: "Facebook", url: "" },
+  ] as SocialProfile[],
 
   address: {
     street: "8 Hillside Rd",
