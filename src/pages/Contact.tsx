@@ -1,7 +1,7 @@
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { LucideIcon } from "lucide-react";
-import { Clock, Info, Mail, MapPin, MessageCircle, Navigation, Plus } from "lucide-react";
+import { Clock, Info, Mail, MapPin, MessageCircle, Navigation, Phone, Plus } from "lucide-react";
 import Seo from "../components/Seo";
 import SocialIcon from "../components/SocialIcon";
 import PageHeader from "../components/PageHeader";
@@ -14,6 +14,7 @@ import {
   formatHours,
   mapsEmbedUrl,
   mapsUrl,
+  telUrl,
   whatsappUrl,
 } from "../data/site";
 import { FAQS } from "../data/content";
@@ -206,7 +207,11 @@ export default function Contact() {
                     <a className="underline" href={`mailto:${SITE.email}`}>
                       {SITE.email}
                     </a>{" "}
-                    or on {SITE.phone.display}.
+                    or call{" "}
+                    <a className="underline" href={telUrl}>
+                      {SITE.phone.display}
+                    </a>
+                    .
                   </p>
                 )}
               </div>
@@ -259,8 +264,16 @@ export default function Contact() {
               <p className="mt-2 text-[12px]">{SITE.hoursNote}</p>
             </ContactBlock>
 
-            <ContactBlock icon={Mail} title="Email & WhatsApp">
+            <ContactBlock icon={Phone} title="Call, email or WhatsApp">
               <ul className="space-y-2">
+                <li className="flex items-center gap-2">
+                  <Phone aria-hidden className="size-3.5 text-gold-deep" />
+                  <a href={telUrl} className="text-ink hover:underline">
+                    <span className="sr-only">Call </span>
+                    {SITE.phone.display}
+                  </a>
+                  <span className="text-[12px]">(Call)</span>
+                </li>
                 <li className="flex items-center gap-2">
                   <Mail aria-hidden className="size-3.5 text-gold-deep" />
                   <a href={`mailto:${SITE.email}`} className="text-ink hover:underline">
