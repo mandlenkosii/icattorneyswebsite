@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router";
-import { ArrowRight, Clock, GraduationCap, HandHeart, Lock, MapPin, MessageCircle, Scale } from "lucide-react";
+import { ArrowRight, Clock, GraduationCap, HandHeart, Lock, MapPin, MessageCircle, Phone, Scale } from "lucide-react";
 import Seo from "../components/Seo";
 import Logo from "../components/Logo";
 import Reveal from "../components/Reveal";
 import PracticeCard from "../components/PracticeCard";
 import ConsultationBand from "../components/ConsultationBand";
-import { SITE, directionsUrl, formatHours, whatsappUrl } from "../data/site";
+import { SITE, directionsUrl, formatHours, telUrl, whatsappUrl } from "../data/site";
 import { FEATURED_PRACTICES } from "../data/practices";
 import { APPROACH, PHILOSOPHY } from "../data/content";
 
@@ -110,13 +110,22 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex items-center gap-3 py-5 sm:border-l sm:border-ivory/15 sm:pl-6">
-                <MessageCircle aria-hidden className="size-4 text-gold" />
+                <Phone aria-hidden className="size-4 text-gold" />
                 <div>
-                  <dt className="text-[10px] tracking-[0.18em] text-ivory/45 uppercase">WhatsApp</dt>
-                  <dd>
-                    <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="text-ivory/85 hover:text-gold">
+                  <dt className="text-[10px] tracking-[0.18em] text-ivory/45 uppercase">Call or WhatsApp</dt>
+                  <dd className="flex flex-wrap items-center gap-x-3">
+                    <a href={telUrl} className="text-ivory/85 hover:text-gold">
+                      <span className="sr-only">Call </span>
                       {SITE.phone.display}
-                      <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
+                    </a>
+                    <a
+                      href={whatsappUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] text-ivory/60 hover:text-gold"
+                    >
+                      <MessageCircle aria-hidden className="size-3" /> WhatsApp
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </dd>
                 </div>
