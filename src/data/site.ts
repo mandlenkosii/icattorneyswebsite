@@ -149,3 +149,6 @@ export const NAV_LINKS = [
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
+
+/** Every public page — listed in the sitemap.xml generated at build time (see vite.config.ts) */
+export const SITEMAP_PATHS = [...NAV_LINKS.map((l) => l.to), "/privacy"];
