@@ -1,0 +1,9 @@
+# Keep LF line endings in the repo and working copy on every OS (stops Windows CRLF warnings)
+* text=auto eol=lf
+
+# Binary assets
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.ico binary
