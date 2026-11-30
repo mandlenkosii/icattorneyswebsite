@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { Menu, Phone, X } from "lucide-react";
 import { NAV_LINKS, SITE, telUrl } from "../data/site";
@@ -15,6 +15,9 @@ export default function Header() {
   const { pathname } = useLocation();
   const menuId = useId();
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -23,19 +26,45 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu on navigation and on Escape
+  // Close the mobile menu on navigation
   useEffect(() => setOpen(false), [pathname]);
+
+  // While the mobile menu is open: move focus into it, stop the page behind from scrolling,
+  // and close it on Escape (returning focus to the button), on a tap outside, or when the
+  // window grows wide enough for the desktop navigation.
   useEffect(() => {
     if (!open) return;
+    menuRef.current?.querySelector<HTMLElement>("a")?.focus();
+
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
     };
+    const onPointer = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 760px)");
+    const onResize = () => desktop.matches && setOpen(false);
+
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+      desktop.removeEventListener("change", onResize);
+    };
   }, [open]);
 
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-40 border-b bg-ivory transition-shadow duration-300 ${
         scrolled ? "border-transparent shadow-soft" : "border-line"
       }`}
@@ -72,6 +101,7 @@ export default function Header() {
         </a>
 
         <button
+          ref={buttonRef}
           type="button"
           className="inline-flex size-11 items-center justify-center rounded-xs border border-line nav:hidden"
           aria-expanded={open}
@@ -83,7 +113,7 @@ export default function Header() {
         </button>
       </div>
 
-      <nav id={menuId} aria-label="Mobile" hidden={!open} className="border-t border-line bg-ivory nav:hidden">
+      <nav ref={menuRef} id={menuId} aria-label="Mobile" hidden={!open} className="border-t border-line bg-ivory nav:hidden">
         <ul className="container-site flex flex-col py-4">
           {NAV_LINKS.map((l) => (
             <li key={l.to}>
