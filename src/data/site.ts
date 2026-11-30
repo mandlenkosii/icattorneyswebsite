@@ -106,9 +106,26 @@ export function formatHours(h: OpeningHours): string {
   return h.opens && h.closes ? `${h.opens}–${h.closes}` : "Closed";
 }
 
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  addressLine(true),
-)}`;
+const mapQuery = encodeURIComponent(addressLine(true));
+
+/** Google Maps pin for the office */
+export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+/** Embeddable Google Map (no API key needed) */
+export const mapsEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+
+/**
+ * Turn-by-turn directions to the office from the visitor's location.
+ * On phones these open the installed navigation app.
+ */
+export const DIRECTIONS = [
+  { label: "Google Maps", url: `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}` },
+  { label: "Waze", url: `https://waze.com/ul?q=${mapQuery}&navigate=yes` },
+  { label: "Apple Maps", url: `https://maps.apple.com/?daddr=${mapQuery}` },
+] as const;
+
+/** Default "get directions" link — Google Maps works on every device */
+export const directionsUrl = DIRECTIONS[0].url;
 
 export const whatsappUrl = (text?: string) =>
   `https://wa.me/${SITE.phone.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
