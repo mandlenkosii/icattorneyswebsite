@@ -4,6 +4,7 @@ import { ArrowUp, Clock, MapPin } from "lucide-react";
 import { NAV_LINKS, SITE, directionsUrl, formatHours } from "../data/site";
 import { PRACTICES } from "../data/practices";
 import Logo from "./Logo";
+import SocialIcon from "./SocialIcon";
 import Wordmark from "./Wordmark";
 
 function FooterHeading({ children }: { children: ReactNode }) {
@@ -21,6 +22,25 @@ export default function Footer() {
           <Wordmark className="text-[28px] text-ivory" />
           <p className="mt-3 font-serif text-[18px] text-gold italic">{SITE.slogan}</p>
           <p className="mt-4 max-w-xs text-[13px]">{SITE.tagline}</p>
+          {SITE.social.some((s) => s.url) && (
+            <ul className="mt-6 flex gap-3">
+              {SITE.social
+                .filter((s) => s.url)
+                .map((s) => (
+                  <li key={s.network}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${SITE.name} on ${s.label} (opens in a new tab)`}
+                      className="flex size-10 items-center justify-center rounded-full border border-gold/30 text-gold transition-colors hover:border-gold hover:bg-gold/10"
+                    >
+                      <SocialIcon network={s.network} className="size-4" />
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          )}
         </div>
 
         <div>
