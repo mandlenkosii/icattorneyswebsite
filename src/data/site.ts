@@ -19,15 +19,15 @@ export type OpeningHours = {
 };
 
 export const SITE = {
-  name: "Ivirn Chauke Inc",
+  name: "Irvin Chauke Inc",
   /** Header wordmark is rendered as `{wordmark} <gold italic>{wordmarkSuffix}</>` */
-  wordmark: "Ivirn Chauke",
+  wordmark: "Irvin Chauke",
   wordmarkSuffix: "Inc",
   slogan: "Dedicated to legal excellence",
   tagline: "Your rights. Our commitment.",
   promise: "Discretion. Integrity. Personal attention.",
   description:
-    "Ivirn Chauke Inc is a Johannesburg law firm offering personal, discreet legal services in commercial, corporate, labour, family, property, estates, insurance and litigation matters.",
+    "Irvin Chauke Inc is a Johannesburg law firm offering personal, discreet legal services in commercial, corporate, labour, family, property, estates, insurance and litigation matters.",
   url: "https://icattorneys.co.za",
 
   director: {
