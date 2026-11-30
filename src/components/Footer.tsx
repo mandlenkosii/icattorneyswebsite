@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ArrowUp, Clock, MapPin } from "lucide-react";
-import { NAV_LINKS, SITE, formatHours } from "../data/site";
+import { NAV_LINKS, SITE, directionsUrl, formatHours } from "../data/site";
 import { PRACTICES } from "../data/practices";
 import Logo from "./Logo";
 import Wordmark from "./Wordmark";
@@ -56,17 +56,28 @@ export default function Footer() {
 
         <div>
           <FooterHeading>Find us</FooterHeading>
-          <address className="flex gap-3 text-[13px] not-italic">
-            <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-gold" />
-            <span>
-              {a.street}
-              <br />
-              {a.suburb}, {a.city}
-              <br />
-              {a.province}, {a.postalCode}
-              <br />
-              {a.country}
-            </span>
+          <address className="text-[13px] not-italic">
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex gap-3 hover:text-ivory"
+            >
+              <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-gold" />
+              <span>
+                {a.street}
+                <br />
+                {a.suburb}, {a.city}
+                <br />
+                {a.province}, {a.postalCode}
+                <br />
+                {a.country}
+                <span className="mt-2 block text-[11px] tracking-[0.12em] text-gold uppercase underline-offset-4 group-hover:underline">
+                  Get directions
+                </span>
+                <span className="sr-only"> (opens Google Maps in a new tab)</span>
+              </span>
+            </a>
           </address>
           <div className="mt-6 flex gap-3 text-[13px]">
             <Clock aria-hidden className="mt-1 size-4 shrink-0 text-gold" />
