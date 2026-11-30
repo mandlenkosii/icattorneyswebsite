@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { Menu, X } from "lucide-react";
-import { NAV_LINKS, SITE } from "../data/site";
+import { Menu, Phone, X } from "lucide-react";
+import { NAV_LINKS, SITE, telUrl } from "../data/site";
 import Logo from "./Logo";
 import Wordmark from "./Wordmark";
 
@@ -62,6 +62,15 @@ export default function Header() {
           Request a Consultation
         </Link>
 
+        {/* One-tap call on phones and tablets, where the top bar number is small */}
+        <a
+          href={telUrl}
+          className="ml-auto inline-flex size-11 items-center justify-center rounded-xs border border-line text-gold-deep hover:border-gold nav:ml-0 lg:hidden"
+          aria-label={`Call ${SITE.phone.display}`}
+        >
+          <Phone aria-hidden className="size-5" />
+        </a>
+
         <button
           type="button"
           className="inline-flex size-11 items-center justify-center rounded-xs border border-line nav:hidden"
@@ -93,6 +102,11 @@ export default function Header() {
             <Link to="/contact" className="btn btn-dark w-full">
               Request a Consultation
             </Link>
+          </li>
+          <li className="pt-3">
+            <a href={telUrl} className="btn btn-outline w-full">
+              <Phone aria-hidden className="size-4" /> Call {SITE.phone.display}
+            </a>
           </li>
         </ul>
       </nav>
