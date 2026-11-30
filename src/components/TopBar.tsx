@@ -1,5 +1,5 @@
 import { Clock, Mail, MapPin, MessageCircle } from "lucide-react";
-import { SITE, addressLine, formatHours, whatsappUrl } from "../data/site";
+import { SITE, addressLine, directionsUrl, formatHours, whatsappUrl } from "../data/site";
 
 export default function TopBar() {
   const weekdays = SITE.hours[0];
@@ -7,10 +7,16 @@ export default function TopBar() {
     <div className="bg-ink text-[10px] tracking-[0.06em] text-ivory/75">
       <div className="container-site flex min-h-9 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-          <span className="hidden items-center gap-2 sm:inline-flex">
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-2 hover:text-ivory sm:inline-flex"
+          >
             <MapPin aria-hidden className="size-3 text-gold" />
             {addressLine()}
-          </span>
+            <span className="sr-only"> — get directions (opens Google Maps in a new tab)</span>
+          </a>
           <span className="hidden items-center gap-2 lg:inline-flex">
             <Clock aria-hidden className="size-3 text-gold" />
             {weekdays.short} {formatHours(weekdays)}
