@@ -46,6 +46,8 @@ function StructuredData() {
       alumniOf: { "@type": "CollegeOrUniversity", name: d.university },
     },
     areaServed: { "@type": "City", name: a.city },
+    // Links the firm to its social profiles in search results
+    sameAs: SITE.social.filter((s) => s.url).map((s) => s.url),
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
