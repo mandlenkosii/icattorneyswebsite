@@ -1,11 +1,20 @@
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { LucideIcon } from "lucide-react";
-import { AtSign, Clock, ExternalLink, Info, Mail, MapPin, MessageCircle, Plus } from "lucide-react";
+import { AtSign, Clock, Info, Mail, MapPin, MessageCircle, Navigation, Plus } from "lucide-react";
 import Seo from "../components/Seo";
 import PageHeader from "../components/PageHeader";
 import Reveal from "../components/Reveal";
-import { SITE, addressLine, formatHours, mapsUrl, whatsappUrl } from "../data/site";
+import {
+  DIRECTIONS,
+  SITE,
+  addressLine,
+  directionsUrl,
+  formatHours,
+  mapsEmbedUrl,
+  mapsUrl,
+  whatsappUrl,
+} from "../data/site";
 import { FAQS } from "../data/content";
 import { PRACTICES, findPractice } from "../data/practices";
 
@@ -207,21 +216,34 @@ export default function Contact() {
           <div className="space-y-10">
             <ContactBlock icon={MapPin} title="Location">
               <address className="not-italic">
-                {SITE.address.street}
-                <br />
-                {SITE.address.suburb}, {SITE.address.city}, {SITE.address.postalCode}
-                <br />
-                {SITE.address.province}, {SITE.address.country}
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ink underline decoration-line underline-offset-4 hover:decoration-gold"
+                >
+                  {SITE.address.street}
+                  <br />
+                  {SITE.address.suburb}, {SITE.address.city}, {SITE.address.postalCode}
+                  <br />
+                  {SITE.address.province}, {SITE.address.country}
+                  <span className="sr-only"> (opens Google Maps in a new tab)</span>
+                </a>
               </address>
-              <a
-                href={mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 border-b border-ink pb-0.5 text-[12px] font-semibold tracking-[0.06em] text-ink uppercase hover:border-gold"
-              >
-                Get directions <ExternalLink aria-hidden className="size-3.5" />
-                <span className="sr-only">(opens Google Maps in a new tab)</span>
-              </a>
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 border-b border-ink pb-0.5 text-[12px] font-semibold tracking-[0.06em] text-ink uppercase hover:border-gold"
+                >
+                  <Navigation aria-hidden className="size-3.5" /> Get directions
+                  <span className="sr-only">(opens Google Maps in a new tab)</span>
+                </a>
+                <a href="#map" className="text-[12px] text-muted underline-offset-4 hover:text-ink hover:underline">
+                  View map below
+                </a>
+              </div>
             </ContactBlock>
 
             <ContactBlock icon={Clock} title="Working hours">
@@ -303,51 +325,63 @@ export default function Contact() {
 }
 
 /**
- * Google Map, loaded only when the visitor asks for it — no third-party
- * requests or cookies until then (POPIA-friendly).
+ * Interactive Google Map of the office, with a card offering turn-by-turn
+ * directions in Google Maps, Waze or Apple Maps. The iframe is lazy-loaded,
+ * so nothing is requested from Google until the visitor scrolls near it.
  */
 function MapPanel() {
-  const [show, setShow] = useState(false);
-  const embed = `https://www.google.com/maps?q=${encodeURIComponent(addressLine(true))}&output=embed`;
   return (
-    <section aria-label="Map" className="relative h-[420px] border-y border-line bg-ink">
-      {show ? (
-        <iframe
-          title={`Map showing ${SITE.name} at ${addressLine()}`}
-          src={embed}
-          className="size-full border-0 grayscale-[0.6] sepia-[0.15]"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-      ) : (
-        <div
-          className="flex size-full items-center bg-cover"
-          style={{
-            backgroundImage: `linear-gradient(to right, oklch(0.22 0.004 90 / 0.95), oklch(0.22 0.004 90 / 0.75)), url(${SITE.images.hero})`,
-            backgroundPosition: SITE.images.heroFocus,
-          }}
-        >
-          <div className="container-site text-ivory">
-            <p className="eyebrow mb-5 text-gold">Visit us</p>
-            <p className="font-serif text-[34px] leading-tight sm:text-[44px]">
-              {SITE.address.street}, {SITE.address.suburb}
-            </p>
-            <p className="mt-2 text-ivory/65">
+    <section
+      id="map"
+      aria-labelledby="map-heading"
+      className="relative scroll-mt-24 border-y border-line bg-ink md:h-[480px]"
+    >
+      <iframe
+        title={`Google Map showing ${SITE.name} at ${addressLine()}`}
+        src={mapsEmbedUrl}
+        className="h-[340px] w-full border-0 grayscale-[0.35] sepia-[0.1] md:absolute md:inset-0 md:h-full"
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        allowFullScreen
+      />
+
+      {/* Directions card: below the map on phones, floating over it from md up */}
+      <div className="pointer-events-none md:absolute md:inset-0 md:flex md:items-center">
+        <div className="container-site py-8 md:py-0">
+          <div className="pointer-events-auto max-w-sm bg-ink p-7 text-ivory md:shadow-soft md:ring-1 md:ring-gold/30">
+            <p className="eyebrow mb-4 text-gold">Visit us</p>
+            <h2 id="map-heading" className="font-serif text-[30px] leading-tight">
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-gold">
+                {SITE.address.street}, {SITE.address.suburb}
+                <span className="sr-only"> (opens Google Maps in a new tab)</span>
+              </a>
+            </h2>
+            <p className="mt-1 text-[13px] text-ivory/65">
               {SITE.address.city}, {SITE.address.postalCode} · {SITE.address.province}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <button type="button" onClick={() => setShow(true)} className="btn btn-gold">
-                <MapPin aria-hidden className="size-4" /> Show map
-              </button>
-              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="link-line text-ivory">
-                Open in Google Maps <ExternalLink aria-hidden className="size-3.5" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
-            <p className="mt-6 text-[11px] text-ivory/45">Showing the map loads content from Google.</p>
+
+            <p className="mt-6 mb-3 text-[11px] font-semibold tracking-[0.16em] text-ivory/50 uppercase">
+              Navigate with
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {DIRECTIONS.map((d, i) => (
+                <li key={d.label}>
+                  <a
+                    href={d.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`btn px-4 py-2.5 ${i === 0 ? "btn-gold" : "border-ivory/25 text-ivory hover:border-gold hover:text-gold"}`}
+                  >
+                    {i === 0 && <Navigation aria-hidden className="size-3.5" />}
+                    {d.label}
+                    <span className="sr-only"> — directions (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }
