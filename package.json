@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "grade-hero": "node assets-src/grade-hero.mjs"
+    "grade-hero": "node assets-src/grade-hero.mjs",
+    "make-icons": "node assets-src/make-icons.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.65.0",
