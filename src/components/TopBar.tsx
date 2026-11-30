@@ -1,5 +1,5 @@
-import { Clock, Mail, MapPin, MessageCircle } from "lucide-react";
-import { SITE, addressLine, directionsUrl, formatHours, whatsappUrl } from "../data/site";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { SITE, addressLine, directionsUrl, formatHours, telUrl, whatsappUrl } from "../data/site";
 
 export default function TopBar() {
   const weekdays = SITE.hours[0];
@@ -23,10 +23,15 @@ export default function TopBar() {
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <a href={telUrl} className="inline-flex items-center gap-2 hover:text-ivory">
+            <Phone aria-hidden className="size-3 text-gold" />
+            <span className="sr-only">Call </span>
+            {SITE.phone.display}
+          </a>
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-ivory">
             <MessageCircle aria-hidden className="size-3 text-gold" />
-            {SITE.phone.display}
-            <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
+            WhatsApp
+            <span className="sr-only"> {SITE.phone.display} (opens in a new tab)</span>
           </a>
           <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 hover:text-ivory">
             <Mail aria-hidden className="size-3 text-gold" />
