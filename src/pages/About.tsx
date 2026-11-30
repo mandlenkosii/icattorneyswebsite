@@ -127,7 +127,7 @@ export default function About() {
             <dl className="mt-8 grid gap-px border-y border-line sm:grid-cols-3">
               {CREDENTIALS.map(({ icon: Icon, label, value }, i) => (
                 <div key={label} className={`py-4 sm:px-5 ${i === 0 ? "sm:pl-0" : "sm:border-l sm:border-line"}`}>
-                  <dt className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-muted uppercase">
+                  <dt className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-muted uppercase">
                     <Icon aria-hidden className="size-3.5 text-gold-deep" /> {label}
                   </dt>
                   <dd className="mt-1 text-[13px] text-ink">{value}</dd>

@@ -61,7 +61,7 @@ export default function Home() {
             </h1>
             <div className="hero-in mt-10 flex items-center gap-5" style={delay(260)}>
               <span aria-hidden className="h-px w-14 bg-gold" />
-              <p className="font-serif text-[26px] text-gold italic sm:text-[30px]">{SITE.slogan}</p>
+              <p className="font-serif text-[23px] leading-snug text-gold italic min-[400px]:text-[26px] sm:text-[30px]">{SITE.slogan}</p>
             </div>
             <p className="hero-in mt-3 max-w-md pl-[4.75rem] text-[16px] text-ivory/75" style={delay(320)}>
               {SITE.tagline}
@@ -86,7 +86,7 @@ export default function Home() {
               <div className="flex items-center gap-3 py-5 sm:pr-6">
                 <MapPin aria-hidden className="size-4 text-gold" />
                 <div>
-                  <dt className="text-[10px] tracking-[0.18em] text-ivory/45 uppercase">Office</dt>
+                  <dt className="text-[11px] tracking-[0.18em] text-ivory/45 uppercase">Office</dt>
                   <dd>
                     <a
                       href={directionsUrl}
@@ -103,7 +103,7 @@ export default function Home() {
               <div className="flex items-center gap-3 py-5 sm:border-l sm:border-ivory/15 sm:px-6">
                 <Clock aria-hidden className="size-4 text-gold" />
                 <div>
-                  <dt className="text-[10px] tracking-[0.18em] text-ivory/45 uppercase">Hours</dt>
+                  <dt className="text-[11px] tracking-[0.18em] text-ivory/45 uppercase">Hours</dt>
                   <dd className="text-ivory/85">
                     {weekdays.label}, {formatHours(weekdays)}
                   </dd>
@@ -112,7 +112,7 @@ export default function Home() {
               <div className="flex items-center gap-3 py-5 sm:border-l sm:border-ivory/15 sm:pl-6">
                 <Phone aria-hidden className="size-4 text-gold" />
                 <div>
-                  <dt className="text-[10px] tracking-[0.18em] text-ivory/45 uppercase">Call or WhatsApp</dt>
+                  <dt className="text-[11px] tracking-[0.18em] text-ivory/45 uppercase">Call or WhatsApp</dt>
                   <dd className="flex flex-wrap items-center gap-x-3">
                     <a href={telUrl} className="text-ivory/85 hover:text-gold">
                       <span className="sr-only">Call </span>

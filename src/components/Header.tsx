@@ -70,13 +70,13 @@ export default function Header() {
       }`}
     >
       <div
-        className={`container-site flex items-center justify-between gap-6 transition-[height] duration-300 ${
+        className={`container-site flex items-center justify-between gap-3 sm:gap-6 transition-[height] duration-300 ${
           scrolled ? "h-16" : "h-20"
         }`}
       >
         <Link to="/" className="flex items-center gap-3" aria-label={`${SITE.name} — home`}>
           <Logo alt="" variant="mark" className={`transition-all duration-300 ${scrolled ? "size-10" : "size-12"}`} />
-          <Wordmark className="text-[26px] sm:text-[30px]" />
+          <Wordmark className="text-[24px] whitespace-nowrap sm:text-[30px]" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 nav:flex">

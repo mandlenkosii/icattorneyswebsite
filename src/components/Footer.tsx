@@ -117,7 +117,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-line-dark">
-        <div className="container-site flex flex-col gap-4 py-7 text-[11px] text-ivory/45 md:flex-row md:items-center md:justify-between">
+        <div className="container-site flex flex-col gap-4 py-7 text-[12px] text-ivory/60 md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.name}. All rights reserved.
             <span className="mx-2" aria-hidden>
@@ -133,7 +133,7 @@ export default function Footer() {
           </a>
         </div>
         {SITE.photoCredit && (
-          <p className="container-site pb-6 text-[10px] text-ivory/30">
+          <p className="container-site pb-6 text-[11px] text-ivory/30">
             <a href={SITE.photoCredit.url} target="_blank" rel="noopener noreferrer" className="hover:text-ivory/60">
               {SITE.photoCredit.text}
             </a>

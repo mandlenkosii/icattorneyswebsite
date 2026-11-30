@@ -4,7 +4,7 @@ import { SITE, addressLine, directionsUrl, formatHours, telUrl, whatsappUrl } fr
 export default function TopBar() {
   const weekdays = SITE.hours[0];
   return (
-    <div className="bg-ink text-[10px] tracking-[0.06em] text-ivory/75">
+    <div className="bg-ink text-[11px] tracking-[0.06em] text-ivory/75">
       <div className="container-site flex min-h-9 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
           <a
